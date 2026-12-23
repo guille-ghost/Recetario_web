@@ -466,6 +466,11 @@ const LS_KEY_BAR = "portal_gastronomico_bar_usuario";
 const LS_KEY_BAR_OCULTAS = "portal_gastronomico_bar_ocultas";
 
 const DataManager = {
+  // Contenido incluido en el código, para mostrar algo cuando Supabase no responde.
+  getRecetasBase() { return [...RECETAS_BASE]; },
+  getCatalogoBase() { return [...CATALOGO_SALSAS]; },
+  getBarBase() { return [...BAR_BEBIDAS]; },
+
   clienteSupabase() {
     if (!window.supabaseClient) throw new Error("Configura las credenciales de Supabase en js/supabase-client.js.");
     return window.supabaseClient;
