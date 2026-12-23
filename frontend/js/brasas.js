@@ -10,6 +10,8 @@
   let alto = 0;
   let particulas = [];
   let cuadro = 0;
+  let visible = true;
+  let pendiente = 0;
 
   function crearParticula(inicial = false) {
     return {
@@ -62,7 +64,7 @@
     contexto.globalAlpha = 1;
     contexto.shadowBlur = 0;
     cuadro++;
-    if (!reduceMotion) requestAnimationFrame(animar);
+    pendiente = !reduceMotion && visible ? requestAnimationFrame(animar) : 0;
   }
 
   ajustarCanvas();
@@ -70,5 +72,11 @@
   window.addEventListener("resize", ajustarCanvas, { passive: true });
   if (!esFondoCompleto && "ResizeObserver" in window) {
     new ResizeObserver(ajustarCanvas).observe(contenedor);
+  }
+  if (!esFondoCompleto && "IntersectionObserver" in window) {
+    new IntersectionObserver(([entrada]) => {
+      visible = entrada.isIntersecting;
+      if (visible && !pendiente && !reduceMotion) animar();
+    }).observe(contenedor);
   }
 })();
