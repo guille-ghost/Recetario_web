@@ -23,7 +23,7 @@ npm run build
 
 La portada, las secciones públicas y el panel de administración usan React en `frontend/src/` y Tailwind CSS compilado por Vite. Las rutas son `/`, `/recetario`, `/receta?slug=...`, `/catalogo`, `/bar` y `/admin`.
 
-El panel conserva el inicio de sesión Supabase, la administración de recetas, catálogo y bebidas y los respaldos JSON. Reutiliza el `DataManager` y las APIs Node.js existentes. Las páginas `.html` y los scripts anteriores se mantienen por compatibilidad con enlaces existentes.
+El panel conserva el inicio de sesión Supabase, la administración de recetas, catálogo y bebidas y los respaldos JSON. Reutiliza el `DataManager` y las APIs Node.js existentes. Las direcciones `.html` antiguas redirigen a las rutas nuevas.
 
 ## Estructura
 

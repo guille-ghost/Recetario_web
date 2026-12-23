@@ -20,10 +20,6 @@ export default defineConfig({
     rollupOptions: {
       input: {
         app: 'index.html',
-        'recetario-legacy': 'recetario.html',
-        'receta-legacy': 'receta.html',
-        'catalogo-legacy': 'catalogo.html',
-        'bar-legacy': 'bar.html',
       },
     },
   },

@@ -5,6 +5,14 @@
   "buildCommand": "npm run build --prefix frontend",
   "devCommand": "npm run dev --prefix frontend -- --port $PORT",
   "outputDirectory": "frontend/dist",
+  "redirects": [
+    { "source": "/recetario.html", "destination": "/recetario", "permanent": false },
+    { "source": "/receta.html", "destination": "/receta", "permanent": false },
+    { "source": "/catalogo.html", "destination": "/catalogo", "permanent": false },
+    { "source": "/bar.html", "destination": "/bar", "permanent": false },
+    { "source": "/admin.html", "destination": "/admin", "permanent": false },
+    { "source": "/admin-login.html", "destination": "/admin", "permanent": false }
+  ],
   "rewrites": [
     { "source": "/((?!api/|js/|css/|assets/|.*\\.html$).*)", "destination": "/index.html" }
   ],
