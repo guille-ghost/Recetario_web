@@ -1,31 +1,133 @@
+/* Hallmark · shape: the existing portal, kept (restyle) · genre: atmospheric · theme: custom · redesign: restyle · job: try · idea: "Un recetario escrito en la fortaleza de Belcebú: tinta de hueso sobre sangre seca, con la lava como única luz" · vibe: "sangre, lava y hierro de un festín medieval"
+ * paper: oklch(13% 0.03 22) · accent: oklch(45% 0.175 27) sello de sangre, oklch(73% 0.18 48) señal de lava · display: Pirata One · body: Spectral · hero: the existing split, the headline set in blackletter over the ember canvas · nav: kept, wordmark and four links · footer: kept, wordmark over one line · imagery: photographs (the owner's recipe photos) · signature: the blackletter heads cut by a seam of lava
+ * axes: dark/blackletter/warm · posture: full palette (field and paper in dried blood, seal in fresh blood, signal in lava, ink in bone) · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: P, a dark page with a warm signal is close to the old one; moved the voice into blackletter heads, a blood seal for actions and square iron corners instead of glows */
+/* Hallmark · dropped eyebrow "Caja China · Cilindro · Parrilla · Horno de Barro" (hero) · 54 names it; the six equipment links sit right below */
+/* Hallmark · dropped eyebrows "Catálogo", "Acceso privado" and "Panel del cocinero" · 54 names them; the heading under each says the same */
+/* Hallmark · reworded "Ver todas →" to "Ver todas las recetas", "Ver preparación →" to "Ver preparación", "Ver recetario →" to "Ver recetario" · 63 names the arrow */
+/* Hallmark · reworded "✏️ Editando:" to "Editando:" · 30a names the emoji */
+/* Hallmark · waive 49b · "Cocina Convencional" and "Horno de Barro" wrap to two lines at 320px only · the owner's equipment names stay whole; text-wrap balance keeps both lines even */
+/* Hallmark · waive 78 · "Paso 1" and "Paso 2" are filter prompts inside the list, not section heads · the section head "Resultados" sits at --text-section */
+/* Hallmark · ambient loop: the fire background (coal bed, sparks, ash) is the one ambient loop this theme declares, asked for by the owner · it pauses with its button, with the tab hidden, and holds a still frame under reduced motion */
+/* Hallmark · dropped #canvas-brasas · the hero-only ember canvas is replaced by the site-wide fire background the owner asked for */
+/* Hallmark · waive 39b · the flagged button.card controls are whole salsa and bebida cards that open their preparación · a card is a surface, not a 48px button */
+/* Hallmark · waive 59 · gaps between sections follow the owner's layout · restyle keeps the layout of the recetario */
+/* Hallmark · waive 85 · /admin closes on the login form of the Panel de contenido · only the administrador autorizado uses that route, to edit recetas, salsas y bebidas */
+/* Hallmark · reworded "Encuentra tu receta ideal" (h1) to the lead "Encuentra tu receta ideal: elige primero…" under the h1 "Recetario parrillero" · 54 makes the plain label the heading */
+/* Hallmark · reworded "Paso 1 · ¿Con qué equipo vas a cocinar?" to "Paso 1: ¿Con qué equipo vas a cocinar?" · 63 names the middle dot */
+/* Hallmark · reworded "Paso 2 · ¿Qué proteína quieres preparar?" to "Paso 2: ¿Qué proteína quieres preparar?" · 63 names the middle dot */
 @import "tailwindcss";
+@import "./tokens.css";
+@import "./base.css" layer(base);
 
-@theme {
-  --color-charcoal: #0B0A09;
-  --color-smoke: #1C1815;
-  --color-ember: #FF6A00;
-  --color-lava: #D92600;
-  --color-gold: #FFB000;
-  --color-ash: #A0988E;
-  --font-display: "Cinzel Decorative", serif;
-  --font-body: "Inter", sans-serif;
-  --shadow-ember-glow: 0 0 25px -5px rgba(255, 106, 0, .5);
-  --shadow-lava-glow: 0 0 35px -5px rgba(217, 38, 0, .6);
+@layer base {
+  body { min-height: 100vh; color-scheme: dark; background: var(--color-paper); }
+  h1, h2, h3 { font-weight: 400; letter-spacing: var(--tracking-display); line-height: 1.05; color: var(--color-ink); }
+  h1 { max-width: 20ch; }
+  ::placeholder { color: var(--color-muted); opacity: 1; }
+  option { background: var(--color-field); color: var(--color-ink); }
 }
 
-body { isolation: isolate; color-scheme: dark; min-height: 100vh; background-color: #0B0A09; color: #F3F0EC; font-family: var(--font-body); background-image: radial-gradient(circle at 20% 10%, rgba(255,106,0,.08), transparent 40%), radial-gradient(circle at 80% 0%, rgba(255,176,0,.08), transparent 35%); }
-.brand-fire { background: linear-gradient(100deg,#fff1a8 0%,#ffb000 34%,#ff6a00 68%,#d92600 100%); background-clip: text; -webkit-background-clip: text; color: transparent; filter: drop-shadow(0 0 5px rgba(255,106,0,.56)); animation: flicker 3s ease-in-out infinite alternate; }
-@keyframes flicker { to { filter: drop-shadow(0 0 8px rgba(255,112,24,.72)) brightness(1.12); } }
-h1, h2, h3 { text-wrap: balance; }
 p, li { text-wrap: pretty; }
-::selection { background: var(--color-ember); color: var(--color-charcoal); }
-:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 2px; }
-:root { scrollbar-color: #4a3a2e #0B0A09; accent-color: var(--color-ember); }
+
 @layer components {
-  .page-title { margin-bottom: .75rem; font-family: var(--font-display); font-size: clamp(1.5rem, 7.8vw, 2.25rem); line-height: 1.15; overflow-wrap: anywhere; }
-  @media (min-width: 40rem) { .page-title { font-size: 3rem; } }
-  .check-row { display: flex; min-height: 2.75rem; cursor: pointer; align-items: flex-start; gap: .75rem; padding-block: .625rem; }
-  .check-row input { width: 1.25rem; height: 1.25rem; margin-top: .125rem; flex-shrink: 0; }
+  /* El nombre de la casa, en gótica */
+  .wordmark { font-family: var(--font-display); color: var(--color-accent-2); line-height: 1; white-space: nowrap; text-decoration: none; }
+  .wordmark:hover { color: var(--color-ink); }
+
+  /* La grieta de lava bajo la cabecera y sobre el pie */
+  .seam { height: 2px; background: var(--seam); }
+
+  /* Enlaces de navegación */
+  .nav-link { color: var(--color-muted); text-decoration: none; transition: color var(--dur-short) var(--ease-out); white-space: nowrap; }
+  .nav-link:hover { color: var(--color-ink); }
+  .nav-link[aria-current="page"] { color: var(--color-accent-2); }
+
+  /* Botón de sello: sangre fresca */
+  .btn-primary {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 var(--space-lg);
+    background: var(--color-accent); color: var(--color-accent-ink); border: 1px solid var(--color-accent-hover); border-radius: var(--radius-card);
+    font-family: var(--font-body); font-weight: 600; text-decoration: none; cursor: pointer;
+    transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+  }
+  .btn-primary:hover { background: var(--color-accent-hover); }
+  .btn-primary:active { background: var(--color-accent-press); transform: translateY(1px); }
+  .btn-primary:disabled, .btn-primary[aria-disabled="true"] { background: var(--color-paper-3); border-color: var(--color-rule); color: var(--color-muted); cursor: not-allowed; transform: none; }
+
+  /* Botón de hierro: secundario, solo contorno */
+  .btn-quiet {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 var(--space-md);
+    background: transparent; color: var(--color-ink-2); border: 1px solid var(--color-rule-2); border-radius: var(--radius-card);
+    font-size: var(--text-sm); text-decoration: none; cursor: pointer; white-space: nowrap;
+    transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+  }
+  .btn-quiet:hover { color: var(--color-ink); border-color: var(--color-accent-2); }
+  .btn-quiet:active { background: var(--color-paper-3); }
+  .btn-quiet:has(input:focus-visible) { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  .btn-quiet:disabled { color: var(--color-muted); border-color: var(--color-rule); cursor: not-allowed; }
+
+  /* Enlace de texto con la señal */
+  .link-signal { color: var(--color-accent-2); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 0.2em; transition: text-decoration-color var(--dur-micro) var(--ease-out); }
+  .link-signal:hover { text-decoration-color: currentColor; }
+  .link-signal:active { color: var(--color-ink); }
+
+  /* Campos: pozos hundidos con borde a 3:1 */
+  .field-input {
+    width: 100%; min-height: 44px; padding: var(--space-xs) var(--space-sm);
+    background: var(--color-field); color: var(--color-ink); border: 1px solid var(--color-rule-2); border-radius: var(--radius-card);
+    transition: border-color var(--dur-micro) var(--ease-out);
+  }
+  .field-input:hover { border-color: var(--color-muted); }
+  .field-input:focus { outline: none; }
+  .field-input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 1px; border-color: var(--color-focus); }
+  .field-input:disabled { color: var(--color-muted); border-color: var(--color-rule); cursor: not-allowed; }
+  .field-input[aria-invalid="true"], .field-input:user-invalid { border-color: var(--color-error); }
+
+  /* Fichas de filtro */
+  .chip {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-md);
+    background: transparent; color: var(--color-ink-2); border: 1px solid var(--color-rule-2); border-radius: var(--radius-card);
+    font-size: var(--text-sm); cursor: pointer; white-space: nowrap;
+    transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+  }
+  .chip:hover { color: var(--color-ink); border-color: var(--color-accent-2); }
+  .chip:active { background: var(--color-paper-3); }
+  .chip[aria-pressed="true"] { background: var(--color-accent); border-color: var(--color-accent-hover); color: var(--color-accent-ink); }
+
+  /* Tarjetas: hierro de esquinas vivas; la señal se enciende en el borde */
+  .card {
+    display: flex; flex-direction: column; height: 100%; overflow: hidden; text-align: left; width: 100%;
+    background: var(--color-paper-2); color: var(--color-ink); border: 1px solid var(--color-rule); border-radius: var(--radius-card);
+    text-decoration: none; cursor: pointer;
+    transition: border-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+  }
+  .card:hover { border-color: var(--color-accent-2); transform: translateY(-2px); }
+  .card:active { transform: translateY(0); }
+  .card:hover .card-title { color: var(--color-accent-2); }
+  .card-title { font-family: var(--font-display); font-size: var(--text-title); line-height: 1.1; transition: color var(--dur-short) var(--ease-out); }
+  .card-media { aspect-ratio: 4 / 3; width: 100%; object-fit: cover; background: var(--color-paper-3); color: var(--color-ink); border-bottom: 1px solid var(--color-rule); }
+
+  /* Pozos del panel y avisos */
+  .well { background: var(--color-paper-2); border-radius: var(--radius-card); }
+  .notice-ok { border: 1px solid var(--color-success); color: var(--color-success); border-radius: var(--radius-card); }
+  .notice-error { border: 1px solid var(--color-error); color: var(--color-error); border-radius: var(--radius-card); }
+
+  /* Pestañas del panel */
+  .tab { min-height: 44px; padding: 0 var(--space-sm); border-bottom: 2px solid transparent; color: var(--color-muted); font-weight: 600; font-size: var(--text-sm); cursor: pointer; transition: color var(--dur-micro) var(--ease-out); }
+  .tab:hover { color: var(--color-ink); }
+  .tab:active { color: var(--color-accent-2); }
+  .tab[aria-current="true"] { color: var(--color-accent-2); border-bottom-color: var(--color-accent-2); }
+
+  /* Casillas de ingredientes y pasos */
+  .tick { width: 20px; height: 20px; flex-shrink: 0; margin-top: 0.2em; accent-color: var(--color-accent); cursor: pointer; }
+
+  .check-row { display: flex; min-height: 2.75rem; cursor: pointer; align-items: flex-start; gap: .75rem; padding-block: .625rem; font-size: var(--text-lg); }
+
+  /* Fondo de fuego: lienzo fijo detrás de todo y su control de pausa */
+  .fire-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+  .fire-stage { position: relative; z-index: var(--z-base); }
+  .fire-toggle { position: fixed; right: var(--space-md); bottom: var(--space-md); z-index: var(--z-toast); background: var(--color-paper); }
 }
-@media (prefers-reduced-motion: reduce) {
-  .brand-fire { animation: none !important; } *,*::before,*::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+@media (max-width: 40rem) { :root { --gutter: 20px; } }
+@media (prefers-reduced-motion: reduce) { .fire-toggle { display: none; } }

@@ -40,14 +40,14 @@ async function authApi(url, method = 'GET', body) {
   return data;
 }
 
-const inputClass = 'w-full rounded-lg border border-ash/40 bg-smoke px-3 py-2 text-gray-100 focus:outline-none focus:ring-2 focus:ring-ember';
-const buttonClass = 'rounded-lg bg-gradient-to-r from-ember to-lava px-5 py-2.5 font-semibold text-gray-100 hover:shadow-ember-glow disabled:opacity-60';
+const inputClass = 'field-input';
+const buttonClass = 'btn-primary';
 
 /* ---------- Campos ---------- */
 function Field({ label, children }) {
   return (
     <label className="block text-sm">
-      <span className="mb-1 block font-medium">{label}</span>
+      <span className="mb-1.5 block font-semibold text-ink-2">{label}</span>
       {children}
     </label>
   );
@@ -71,7 +71,7 @@ function SelectField({ label, value, onChange, options, multiple = false, requir
         {!multiple && <option value="">Selecciona…</option>}
         {options.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
       </select>
-      {multiple && <span className="mt-1 block text-xs text-ash">Usa Ctrl o Cmd para seleccionar varios.</span>}
+      {multiple && <span className="mt-1.5 block text-sm text-muted">Usa Ctrl o Cmd para seleccionar varios.</span>}
     </Field>
   );
 }
@@ -108,14 +108,14 @@ function ImageField({ value, onChange, folder }) {
     <div className="sm:col-span-2">
       <TextField label="Imagen (URL HTTPS o sube un archivo)" type="url" value={value} onChange={onChange} placeholder="https://…" />
       <div className="mt-2 flex items-center gap-3">
-        <label className="cursor-pointer rounded-lg border border-ash/40 px-3 py-2 text-sm hover:border-ember hover:text-ember">
+        <label className="btn-quiet">
           Elegir archivo
           <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" className="sr-only"
             onChange={(e) => { upload(e.target.files?.[0]); e.target.value = ''; }} />
         </label>
-        <span className="text-xs text-ash" aria-live="polite">{status}</span>
+        <span className="text-sm text-muted" aria-live="polite">{status}</span>
       </div>
-      {value && <img src={value} alt="Vista previa" className="mt-3 h-28 w-40 rounded-lg border border-ash/20 object-cover" />}
+      {value && <img src={value} alt="Vista previa" className="mt-3 h-28 w-40 rounded-[var(--radius-card)] border border-rule object-cover" />}
     </div>
   );
 }
@@ -146,16 +146,15 @@ function Login({ onLogin }) {
 
   return (
     <main className="flex min-h-screen items-center justify-center px-5 py-16">
-      <section className="w-full max-w-md rounded-2xl border border-ember/20 bg-charcoal/95 p-8 shadow-xl">
-        <a href="/" className="brand-fire mb-6 inline-block font-display text-xl">El Festín de Belcebú</a>
-        <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-gold">Acceso privado</p>
-        <h1 className="mb-3 font-display text-4xl">Panel de contenido</h1>
-        <p className="mb-7 text-sm text-ash">Solo el administrador autorizado puede editar recetas, salsas y bebidas.</p>
-        <form onSubmit={submit} className="space-y-4">
+      <section className="w-full max-w-md rounded-[var(--radius-card)] border border-rule bg-paper-2 p-8 sm:p-10">
+        <a href="/" className="wordmark mb-8 inline-block text-3xl">El Festín de Belcebú</a>
+        <h1 className="mb-4 text-[length:var(--text-3xl)]">Panel de contenido</h1>
+        <p className="mb-8 text-base text-muted">Solo el administrador autorizado puede editar recetas, salsas y bebidas.</p>
+        <form onSubmit={submit} className="space-y-5">
           <TextField label="Correo" type="email" autoComplete="username" required value={email} onChange={setEmail} />
           <TextField label="Contraseña" type="password" autoComplete="current-password" required value={password} onChange={setPassword} />
           <button className={`${buttonClass} w-full`} disabled={busy}>{busy ? 'Comprobando…' : 'Entrar al panel'}</button>
-          {error && <p role="alert" className="text-sm text-red-300">{error}</p>}
+          {error && <p role="alert" className="text-sm text-error">{error}</p>}
         </form>
       </section>
     </main>
@@ -166,22 +165,22 @@ function Login({ onLogin }) {
 function EntityList({ items, title, onEdit, onDelete }) {
   return (
     <section className="mt-10">
-      <h2 className="mb-4 font-display text-2xl">{title}</h2>
-      <div className="space-y-2">
+      <h2 className="mb-5 text-[length:var(--text-2xl)]">{title}</h2>
+      <div className="divide-y divide-rule border-y border-rule">
         {items.map((item) => (
-          <div key={item.slug} className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-ash/20 bg-smoke/70 px-4 py-3">
+          <div key={item.slug} className="flex flex-wrap items-center justify-between gap-3 py-3">
             <div>
-              <p className="font-medium">{item.titulo || item.nombre}</p>
-              <p className="text-xs text-ash">{item.slug} · {item.es_personalizada === false ? 'De fábrica' : 'Personalizada'}</p>
+              <p className="font-semibold">{item.titulo || item.nombre}</p>
+              <p className="flex flex-wrap gap-x-4 text-sm text-muted"><span>{item.slug}</span><span>{item.es_personalizada === false ? 'De fábrica' : 'Personalizada'}</span></p>
             </div>
-            <div className="flex gap-4 text-sm">
-              <button type="button" onClick={() => onEdit(item)} className="text-ember hover:underline">Editar</button>
-              <button type="button" onClick={() => onDelete(item)} className="text-red-300 hover:underline">Eliminar</button>
+            <div className="flex gap-2 text-sm">
+              <button type="button" onClick={() => onEdit(item)} className="btn-quiet">Editar</button>
+              <button type="button" onClick={() => onDelete(item)} className="btn-quiet text-error">Eliminar</button>
             </div>
           </div>
         ))}
       </div>
-      {items.length === 0 && <p className="text-sm text-ash">No hay elementos para mostrar.</p>}
+      {items.length === 0 && <p className="text-sm text-muted">No hay elementos para mostrar.</p>}
     </section>
   );
 }
@@ -218,12 +217,12 @@ function RecipeEditor({ initial, options, onSave, onCancel, busy }) {
 
   return (
     <form onSubmit={submit} className="space-y-6">
-      {editing && <p className="rounded-lg border border-gold bg-gold/10 px-4 py-3 text-sm text-ash">✏️ Editando: <b>{initial.titulo}</b></p>}
-      <section className="rounded-xl border border-ash/20 bg-smoke/70 p-5">
-        <h2 className="mb-4 font-display text-xl text-ember">Datos de la receta</h2>
+      {editing && <p className="rounded-[var(--radius-card)] border border-accent-2 px-4 py-3 text-sm text-ink-2">Editando: <b className="text-ink">{initial.titulo}</b></p>}
+      <section className="well p-6">
+        <h2 className="mb-5 text-[length:var(--text-xl)] text-accent-2">Datos de la receta</h2>
         <div className="grid gap-4 sm:grid-cols-2">
           <TextField label="Título *" required value={form.titulo} onChange={(v) => set('titulo', v)} />
-          <p className="self-end pb-2 font-mono text-xs text-ember">URL: /receta?slug={slug || '…'}{editing ? ' (fijo)' : ''}</p>
+          <p className="self-end pb-2 text-sm text-muted">URL: /receta?slug={slug || '…'}{editing ? ' (fijo)' : ''}</p>
           <SelectField label="Equipo *" required value={form.equipo} onChange={(v) => set('equipo', v)} options={Object.entries(DM().LABELS_EQUIPO)} />
           <SelectField label="Proteína *" required value={form.carne} onChange={(v) => set('carne', v)} options={Object.entries(DM().LABELS_CARNE)} />
           <TextField label="Tiempo de preparación *" required value={form.tiempoPrep} onChange={(v) => set('tiempoPrep', v)} />
@@ -237,8 +236,8 @@ function RecipeEditor({ initial, options, onSave, onCancel, busy }) {
         </div>
       </section>
 
-      <section className="rounded-xl border border-ash/20 bg-smoke/70 p-5">
-        <h2 className="mb-4 font-display text-xl text-ember">Maridaje</h2>
+      <section className="well p-6">
+        <h2 className="mb-5 text-[length:var(--text-xl)] text-accent-2">Maridaje</h2>
         <div className="grid gap-4 sm:grid-cols-3">
           <SelectField label="Salsas y acompañamientos" multiple value={form.maridajeSalsas} onChange={(v) => set('maridajeSalsas', v)} options={salsas} />
           <SelectField label="Ensaladas" multiple value={form.maridajeEnsaladas} onChange={(v) => set('maridajeEnsaladas', v)} options={ensaladas} />
@@ -248,8 +247,8 @@ function RecipeEditor({ initial, options, onSave, onCancel, busy }) {
 
       <div className="flex flex-wrap gap-3">
         <button className={buttonClass} disabled={busy}>{busy ? 'Guardando…' : editing ? 'Actualizar receta' : 'Guardar receta'}</button>
-        {editing && <button type="button" onClick={onCancel} className="rounded-lg border border-ash/40 px-4 py-2 text-sm text-ash">Cancelar edición</button>}
-        <a href="/recetario" className="self-center text-sm text-ash hover:text-ember">Ver recetario →</a>
+        {editing && <button type="button" onClick={onCancel} className="btn-quiet">Cancelar edición</button>}
+        <a href="/recetario" className="link-signal self-center text-sm">Ver recetario</a>
       </div>
     </form>
   );
@@ -284,12 +283,12 @@ function ItemEditor({ initial, onSave, onCancel, busy, kind }) {
 
   return (
     <form onSubmit={submit} className="space-y-5">
-      {editing && <p className="rounded-lg border border-gold bg-gold/10 px-4 py-3 text-sm text-ash">✏️ Editando: <b>{initial.nombre}</b></p>}
-      <section className="rounded-xl border border-ash/20 bg-smoke/70 p-5">
-        <h2 className="mb-4 font-display text-xl text-ember">{isCatalog ? 'Salsas, acompañamientos y ensaladas' : 'Bebidas'}</h2>
+      {editing && <p className="rounded-[var(--radius-card)] border border-accent-2 px-4 py-3 text-sm text-ink-2">Editando: <b className="text-ink">{initial.nombre}</b></p>}
+      <section className="well p-6">
+        <h2 className="mb-5 text-[length:var(--text-xl)] text-accent-2">{isCatalog ? 'Salsas, acompañamientos y ensaladas' : 'Bebidas'}</h2>
         <div className="grid gap-4 sm:grid-cols-2">
           <TextField label="Nombre *" required value={form.nombre} onChange={(v) => set('nombre', v)} />
-          <p className="self-end pb-2 font-mono text-xs text-ember">Slug: {slug || '…'}{editing ? ' (fijo)' : ''}</p>
+          <p className="self-end pb-2 text-sm text-muted">Slug: {slug || '…'}{editing ? ' (fijo)' : ''}</p>
           <SelectField label="Tipo *" required value={form.tipo} onChange={(v) => set('tipo', v)} options={types} />
           <TextField label="Tiempo de preparación *" required value={form.tiempoPrep} onChange={(v) => set('tiempoPrep', v)} />
           <TextField label="Porciones *" type="number" min="1" required value={form.porciones} onChange={(v) => set('porciones', v)} />
@@ -302,7 +301,7 @@ function ItemEditor({ initial, onSave, onCancel, busy, kind }) {
       </section>
       <div className="flex gap-3">
         <button className={buttonClass} disabled={busy}>{busy ? 'Guardando…' : editing ? 'Actualizar' : 'Guardar'}</button>
-        {editing && <button type="button" onClick={onCancel} className="rounded-lg border border-ash/40 px-4 py-2 text-sm text-ash">Cancelar edición</button>}
+        {editing && <button type="button" onClick={onCancel} className="btn-quiet">Cancelar edición</button>}
       </div>
     </form>
   );
@@ -432,42 +431,41 @@ function AdminPanel({ onLogout }) {
   return (
     <>
       <main className="mx-auto max-w-6xl px-5 py-10">
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-ember">Panel del cocinero</p>
-            <h1 className="font-display text-4xl sm:text-5xl">Panel de contenido</h1>
+            <h1 className="text-[length:var(--text-display-s)]">Panel de contenido</h1>
           </div>
           <div className="flex gap-3">
-            <a href="/" className="rounded-lg border border-ash/40 px-4 py-2 text-sm">Ver sitio</a>
-            <button onClick={logout} className="rounded-lg border border-ash/40 px-4 py-2 text-sm">Cerrar sesión</button>
+            <a href="/" className="btn-quiet">Ver sitio</a>
+            <button onClick={logout} className="btn-quiet">Cerrar sesión</button>
           </div>
         </div>
 
-        <section className="mb-7 rounded-xl border border-ash/20 bg-smoke/70 p-5">
-          <h2 className="mb-1 font-display text-xl text-ember">Respaldo de contenido</h2>
-          <p className="mb-4 text-xs text-ash">Exporta una copia JSON o restaura una guardada.</p>
+        <section className="well mb-8 p-6">
+          <h2 className="mb-1 text-[length:var(--text-xl)] text-accent-2">Respaldo de contenido</h2>
+          <p className="mb-5 text-sm text-muted">Exporta una copia JSON o restaura una guardada.</p>
           <div className="flex flex-wrap gap-3">
-            <button onClick={exportBackup} className="rounded-lg border border-ash/40 px-4 py-2 text-sm">Exportar respaldo JSON</button>
-            <label className="cursor-pointer rounded-lg border border-ash/40 px-4 py-2 text-sm hover:border-ember">
+            <button onClick={exportBackup} className="btn-quiet">Exportar respaldo JSON</button>
+            <label className="btn-quiet">
               Importar respaldo JSON
               <input type="file" accept="application/json" className="hidden"
                 onChange={(e) => { if (e.target.files?.[0]) importBackup(e.target.files[0]); e.target.value = ''; }} />
             </label>
-            <button onClick={showCode} className="rounded-lg border border-ash/40 px-4 py-2 text-sm hover:border-ember">Generar código para data.js</button>
+            <button onClick={showCode} className="btn-quiet whitespace-nowrap">Generar código para data.js</button>
           </div>
         </section>
 
-        <nav className="mb-6 flex flex-wrap gap-2 border-b border-ash/20">
+        <nav className="mb-8 flex flex-wrap gap-2 border-b border-rule" aria-label="Secciones del panel">
           {TABS.map(([id, label]) => (
             <button key={id} onClick={() => switchTab(id)}
-              className={`border-b-2 px-3 py-3 text-sm font-semibold ${tab === id ? 'border-ember text-ember' : 'border-transparent text-ash hover:text-gold'}`}>
+              aria-current={tab === id ? 'true' : undefined} className="tab">
               {label}
             </button>
           ))}
         </nav>
 
         {message && (
-          <p role="status" className={`mb-5 rounded-lg border px-4 py-3 text-sm ${isError ? 'border-red-800 text-red-300' : 'border-green-800 text-green-300'}`}>{message}</p>
+          <p role="status" className={`mb-6 px-4 py-3 text-sm ${isError ? 'notice-error' : 'notice-ok'}`}>{message}</p>
         )}
 
         {tab === 'recetas' && (
@@ -494,18 +492,18 @@ function AdminPanel({ onLogout }) {
       </main>
 
       {code !== null && (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-charcoal/80 p-0 sm:items-center sm:p-6" onClick={() => setCode(null)}>
-          <section className="w-full max-w-3xl rounded-t-2xl border border-ash/20 bg-charcoal p-6 sm:rounded-2xl" onClick={(e) => e.stopPropagation()}>
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-field/85 p-0 sm:items-center sm:p-6" onClick={() => setCode(null)}>
+          <section className="w-full max-w-3xl rounded-[var(--radius-card)] border border-rule-2 bg-paper-2 p-8" onClick={(e) => e.stopPropagation()}>
             <div className="mb-4 flex items-center justify-between">
-              <h2 className="font-display text-2xl">Código para data.js</h2>
-              <button onClick={() => setCode(null)} className="text-2xl text-ash" aria-label="Cerrar">×</button>
+              <h2 className="text-[length:var(--text-2xl)]">Código para data.js</h2>
+              <button onClick={() => setCode(null)} className="btn-quiet h-11 w-11 px-0 text-2xl" aria-label="Cerrar">×</button>
             </div>
             <textarea readOnly rows="18" value={code} className={`${inputClass} font-mono text-xs`} />
             <button onClick={() => navigator.clipboard?.writeText(code)} className={`${buttonClass} mt-4`}>Copiar al portapapeles</button>
           </section>
         </div>
       )}
-      <footer className="mt-16 border-t border-ash/20 py-8 text-center text-xs text-ash">El Festín de Belcebú · Panel de administración privado</footer>
+      <footer className="mt-24"><div className="seam" aria-hidden="true"/><div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-10 sm:flex-row sm:items-baseline sm:justify-between"><a href="/" className="wordmark text-2xl">El Festín de Belcebú</a><p className="text-sm text-muted">Panel de administración privado</p></div></footer>
     </>
   );
 }
@@ -515,7 +513,7 @@ export default function Admin() {
   useEffect(() => {
     authApi('/api/admin').then(() => setStatus('authenticated')).catch(() => setStatus('login'));
   }, []);
-  if (status === 'checking') return <main className="p-10 text-center text-ash">Comprobando sesión administrativa…</main>;
+  if (status === 'checking') return <main className="p-10 text-center text-muted">Comprobando sesión administrativa…</main>;
   return status === 'authenticated'
     ? <AdminPanel onLogout={() => setStatus('login')} />
     : <Login onLogin={() => setStatus('authenticated')} />;

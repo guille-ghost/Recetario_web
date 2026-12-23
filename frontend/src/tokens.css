@@ -1,0 +1,64 @@
+/* El Festín de Belcebú · tokens (Hallmark, custom, restyle)
+ * Sangre seca como fondo, hueso como tinta, sangre fresca como sello, lava como señal. */
+@theme static {
+  /* Fondo: negro de sangre seca, del más hondo al más alto */
+  --color-field: oklch(10.5% 0.025 22);
+  --color-paper: oklch(13% 0.03 22);
+  --color-paper-2: oklch(17.5% 0.045 24);
+  --color-paper-3: oklch(22% 0.06 25);
+  /* Tinta: hueso y ceniza */
+  --color-ink: oklch(91% 0.025 75);
+  --color-ink-2: oklch(83% 0.03 65);
+  --color-muted: oklch(73% 0.035 50);
+  /* Líneas: sangre coagulada; la segunda dibuja los bordes de campo (3:1) */
+  --color-rule: oklch(33% 0.08 25);
+  --color-rule-2: oklch(54% 0.11 28);
+  /* Sello: sangre fresca, el botón principal */
+  --color-accent: oklch(45% 0.175 27);
+  --color-accent-hover: oklch(50% 0.19 28);
+  --color-accent-press: oklch(40% 0.16 26);
+  --color-accent-ink: oklch(91% 0.025 75);
+  /* Señal: lava, lo activo, los enlaces y el foco */
+  --color-accent-2: oklch(73% 0.18 48);
+  /* Corazón de la brasa: el punto más caliente del carbón y las chispas */
+  --color-ember-core: oklch(87% 0.15 78);
+  --color-focus: oklch(73% 0.18 48);
+  --color-error: oklch(72% 0.16 25);
+  --color-success: oklch(78% 0.13 140);
+
+  --font-display: "Pirata One", "UnifrakturMaguntia", ui-serif, Georgia, serif;
+  --font-body: "Spectral", ui-serif, Georgia, serif;
+  --font-outlier: var(--font-display);
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5625rem;
+  --text-2xl: 1.953rem;
+  --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.75rem, 4vw + 1rem, 4.5rem);
+  --text-display: clamp(3.25rem, 6vw + 1rem, 6.5rem);
+  --text-section: clamp(2.25rem, 2.5vw + 1.25rem, 3.75rem);
+  --text-title: clamp(1.5rem, 0.75vw + 1.1rem, 1.875rem);
+  --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.3125rem);
+  --tracking-display: 0.005em;
+
+  --radius-card: 2px;
+  --radius-pill: 2px;
+  --shadow-card: 0 0 0 1px oklch(33% 0.08 25 / 0.6);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+:root {
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-md: 1.0625rem;
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --container: 1200px; --gutter: 40px; --gap-columns: 32px; --section-gap-s: 96px; --section-gap: 120px; --section-gap-l: 144px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+  --rule-hair: 1px;
+  /* La grieta de lava: rampa de un solo tono entre el sello y la señal */
+  --seam: linear-gradient(90deg, var(--color-accent), var(--color-accent-2));
+}
