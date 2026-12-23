@@ -124,20 +124,22 @@ p, li { text-wrap: pretty; }
   .check-row { display: flex; min-height: 2.75rem; cursor: pointer; align-items: flex-start; gap: .75rem; padding-block: .625rem; font-size: var(--text-lg); }
 
   /* Equipo o proteína elegidos: en llamas */
-  .burning { position: relative; overflow: visible; border-color: var(--color-accent-2); animation: burn-glow .9s ease-in-out infinite alternate; }
-  .flame-ring { position: absolute; inset: 0; pointer-events: none; z-index: var(--z-raised); }
+  .burning { position: relative; overflow: visible; border-color: var(--color-accent-2); box-shadow: 0 0 10px 1px var(--color-accent); animation: burn-glow 1.4s var(--ease-out); }
+  .flame-ring { position: absolute; inset: 0; pointer-events: none; z-index: var(--z-raised); opacity: 0; animation: ring-out 1.4s linear; }
   .flame-ring i {
     position: absolute; width: 12px; height: 18px; margin: -15px 0 0 -6px; transform-origin: 50% 83%;
     border-radius: 50% 50% 50% 50% / 70% 70% 30% 30%; mix-blend-mode: screen; filter: blur(1px);
     background: radial-gradient(ellipse at 50% 82%, var(--color-ember-core) 0 18%, var(--color-accent-2) 45%, var(--color-accent) 68%, transparent 74%);
-    animation: flame .6s ease-in-out infinite alternate;
+    animation: flame .3s ease-in-out 6 alternate;
   }
 
   /* Ingrediente marcado: la línea de fuego se enciende, se apaga como una mecha y deja ceniza */
   .burnt { position: relative; display: inline-block; line-height: 32px; color: var(--color-muted); }
   .burnt::before, .burnt::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
-  .burnt::before { background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2736%27%20height%3D%2732%27%20viewBox%3D%270%200%2036%2032%27%3E%3Cpath%20fill%3D%27%236f6764%27%20stroke%3D%27%23000%27%20stroke-width%3D%271%27%20d%3D%27M-1%2015l5-2%204%201%206-2%205%202%206-1%205%202%206-1%201%200v6l-4%201-5-1-4%202-7-1-5%201-6-2-7%201z%27%2F%3E%3Cpath%20fill%3D%27%232b2726%27%20d%3D%27M3%2016l4-1%202%202-4%201zm12%202l5-2%203%202-4%201zm13-3l4%200%201%202-4%201z%27%2F%3E%3Cpath%20fill%3D%27%23b9b0ab%27%20d%3D%27M9%2014h2v1H9zm14%201h3v1h-3zm-8%205h2v1h-2zm18-1h2v1h-2z%27%2F%3E%3C%2Fsvg%3E"); animation: ash-left 2.6s linear; }
-  .burnt::after { background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2736%27%20height%3D%2732%27%20viewBox%3D%270%200%2036%2032%27%3E%3Cpath%20fill%3D%27%23d9391a%27%20d%3D%27M0%2018C0%2013%204%2012%204%205c3%203%205%206%204%2010%202-1%203-4%203-6%203%203%203%207%202%208%201%200%203-1%203-4%202%203%202%204%202%205z%27%2F%3E%3Cpath%20fill%3D%27%23ffb23e%27%20d%3D%27M2%2018c0-4%203-5%203-9%202%202%203%206%202%209zm8%200c0-2%202-3%202-6%202%202%202%204%201%206z%27%2F%3E%3Cg%20transform%3D%27translate(18%201)%20scale(1%20.94)%27%3E%3Cpath%20fill%3D%27%23d9391a%27%20d%3D%27M0%2018C0%2013%204%2012%204%205c3%203%205%206%204%2010%202-1%203-4%203-6%203%203%203%207%202%208%201%200%203-1%203-4%202%203%202%204%202%205z%27%2F%3E%3Cpath%20fill%3D%27%23ffb23e%27%20d%3D%27M2%2018c0-4%203-5%203-9%202%202%203%206%202%209zm8%200c0-2%202-3%202-6%202%202%202%204%201%206z%27%2F%3E%3C%2Fg%3E%3Crect%20y%3D%2716%27%20width%3D%2736%27%20height%3D%274%27%20fill%3D%27%23ff7e2d%27%2F%3E%3Crect%20y%3D%2717%27%20width%3D%2736%27%20height%3D%271.5%27%20fill%3D%27%23ffd27a%27%2F%3E%3C%2Fsvg%3E"); clip-path: inset(0 0 0 100%); animation: fuse 2.6s linear, fire-flicker .3s steps(2) 9; }
+  .burnt::before { background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2736%27%20height%3D%2732%27%20viewBox%3D%270%200%2036%2032%27%3E%3Cpath%20fill%3D%27%237d7571%27%20d%3D%27M0%2016l5-1%206%20.6%206-.8%207%20.8%206-.7%206%201.1v2.4l-6%20.7-6-.6-7%20.8-6-.8-6%20.6-5-.7z%27%2F%3E%3Cpath%20fill%3D%27%232b2726%27%20d%3D%27M4%2017l4-.6%202%201-4%20.6zm14%20.6l5-.8%202%20.8-4%20.6z%27%2F%3E%3C%2Fsvg%3E"); }
+  .burnt::after { background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2736%27%20height%3D%2732%27%20viewBox%3D%270%200%2036%2032%27%3E%3Cpath%20fill%3D%27%23d9391a%27%20d%3D%27M0%2018C0%2013%204%2012%204%205c3%203%205%206%204%2010%202-1%203-4%203-6%203%203%203%207%202%208%201%200%203-1%203-4%202%203%202%204%202%205z%27%2F%3E%3Cpath%20fill%3D%27%23ffb23e%27%20d%3D%27M2%2018c0-4%203-5%203-9%202%202%203%206%202%209zm8%200c0-2%202-3%202-6%202%202%202%204%201%206z%27%2F%3E%3Cg%20transform%3D%27translate(18%201)%20scale(1%20.94)%27%3E%3Cpath%20fill%3D%27%23d9391a%27%20d%3D%27M0%2018C0%2013%204%2012%204%205c3%203%205%206%204%2010%202-1%203-4%203-6%203%203%203%207%202%208%201%200%203-1%203-4%202%203%202%204%202%205z%27%2F%3E%3Cpath%20fill%3D%27%23ffb23e%27%20d%3D%27M2%2018c0-4%203-5%203-9%202%202%203%206%202%209zm8%200c0-2%202-3%202-6%202%202%202%204%201%206z%27%2F%3E%3C%2Fg%3E%3Crect%20y%3D%2716%27%20width%3D%2736%27%20height%3D%274%27%20fill%3D%27%23ff7e2d%27%2F%3E%3Crect%20y%3D%2717%27%20width%3D%2736%27%20height%3D%271.5%27%20fill%3D%27%23ffd27a%27%2F%3E%3C%2Fsvg%3E"); clip-path: inset(0 0 0 100%); }
+  .igniting::before { animation: ash-left 1s linear; }
+  .igniting::after { animation: fuse 1s linear, fire-flicker .25s steps(2) 4; }
 
   /* Fondo de fuego: lienzo fijo detrás de todo y su control de pausa */
   .fire-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
@@ -149,8 +151,9 @@ p, li { text-wrap: pretty; }
 @media (prefers-reduced-motion: reduce) { .fire-toggle { display: none; } }
 
 @keyframes flame { from { transform: scale(.85, .7) skewX(-7deg); opacity: .75; } to { transform: scale(1.1, 1.15) skewX(7deg); opacity: 1; } }
-@keyframes burn-glow { from { box-shadow: 0 0 8px 0 var(--color-accent); } to { box-shadow: 0 0 20px 3px var(--color-accent-2); } }
-@media (prefers-reduced-motion: reduce) { .burning, .flame-ring i { animation: none !important; } }
+@keyframes burn-glow { 0%, 40% { box-shadow: 0 0 22px 4px var(--color-accent-2); } }
+@keyframes ring-out { 0%, 55% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .burning, .flame-ring, .flame-ring i { animation: none !important; } }
 @keyframes fuse { 0% { clip-path: inset(0 100% 0 0); } 25%, 40% { clip-path: inset(0 0 0 0); } 100% { clip-path: inset(0 0 0 100%); } }
 @keyframes ash-left { 0%, 40% { clip-path: inset(0 100% 0 0); } 100% { clip-path: inset(0 0 0 0); } }
 @keyframes fire-flicker { from { background-position: 0 0; } to { background-position: 14px 0; } }
